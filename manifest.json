@@ -1,0 +1,226 @@
+{
+  "name": "MiniMax H3 Singularity v1.3 Realistic Workflow + 3D Latent Upscaler + Face Refine + ReCaVSR 4K",
+  "repository": "https://github.com/Ankityouo/minimax-h3-realistic-workflow",
+  "workflow_file": "workflows/MiniMax_H3_Realistic_Workflow.json",
+  "requirements": {
+    "min_vram_gb": 12,
+    "recommended_vram_gb": 16,
+    "recommended_ram_gb": 24,
+    "notes": "Tuned for 16 GB VRAM / 24 GB+ RAM (e.g. RTX 5070 Ti). Uses INT8 DiT, NVFP4 text encoder, INT8 dense attention + BlockSparseAttention (sol-attn), 3D latent upscaler with chunking/tiling, Face Refine, and ReCaVSR INT8 ConvRot 4K."
+  },
+  "git_custom_nodes": [
+    {
+      "name": "ComfyUI-PlagueKind-Nodes",
+      "folder": "ComfyUI-PlagueKind-Nodes",
+      "alt_folders": ["plaguekind-nodes"],
+      "url": "https://github.com/PlagueKind/ComfyUI-PlagueKind-Nodes.git",
+      "tier": "core",
+      "nodes_used": [
+        "H3AdaLNLoRAFix",
+        "H3UpscaleSizeLD",
+        "MMH3LatentUpscaleParams",
+        "MMH3LatentUpscaleWithModelParams",
+        "MMH3SpatialSplitParams",
+        "MMH3TemporalSplitParams",
+        "MMH3UltimateUpscale"
+      ]
+    },
+    {
+      "name": "rgthree-comfy",
+      "folder": "rgthree-comfy",
+      "alt_folders": [],
+      "url": "https://github.com/rgthree/rgthree-comfy.git",
+      "tier": "core",
+      "nodes_used": ["Power Lora Loader (rgthree)"]
+    },
+    {
+      "name": "ComfyUI-Pixaroma",
+      "folder": "ComfyUI-Pixaroma",
+      "alt_folders": ["comfyui-pixaroma"],
+      "url": "https://github.com/pixaroma/ComfyUI-Pixaroma.git",
+      "tier": "core",
+      "nodes_used": ["PixaromaMonitor", "PixaromaRunTimer"]
+    },
+    {
+      "name": "ComfyUI-H3-FaceRefine",
+      "folder": "ComfyUI-H3-FaceRefine",
+      "alt_folders": ["comfyui-h3-facerefine"],
+      "url": "https://github.com/Carasibana/ComfyUI-H3-FaceRefine.git",
+      "tier": "face_refine",
+      "nodes_used": [
+        "H3FaceTrackCrop",
+        "H3FaceStitch",
+        "H3InjectVideoLatent",
+        "H3PerFrameDenoise"
+      ]
+    },
+    {
+      "name": "ComfyUI-ReCaVSR",
+      "folder": "ComfyUI-ReCaVSR",
+      "alt_folders": ["comfyui-recavsr"],
+      "url": "https://github.com/PedroMarinhoDev/ComfyUI-ReCaVSR.git",
+      "tier": "upscale_4k",
+      "nodes_used": ["ReCaVSRLoader", "ReCaVSRUpscale"]
+    }
+  ],
+  "bundled_custom_nodes": [
+    {
+      "name": "comfyui-h3-take",
+      "source_dir": "custom_nodes/comfyui-h3-take",
+      "folder": "comfyui-h3-take",
+      "tier": "core",
+      "nodes_used": ["H3TakeLoad", "H3TakeSave"]
+    },
+    {
+      "name": "pika-h3-lowram",
+      "source_dir": "custom_nodes/pika-h3-lowram",
+      "folder": "pika-h3-lowram",
+      "tier": "face_refine",
+      "nodes_used": ["H3FaceKeepAudio", "H3FaceShotFilter"]
+    }
+  ],
+  "models": [
+    {
+      "id": "singularity_v13_int8",
+      "filename": "Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors",
+      "target_subdir": "diffusion_models",
+      "alt_subdirs": ["unet"],
+      "url": "https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity/resolve/main/Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors",
+      "size_bytes": 20967647456,
+      "tier": "core",
+      "note": "Main MiniMax H3 Singularity v1.3 Pruned int8 diffusion model (Node #1 UNETLoader)"
+    },
+    {
+      "id": "qwen3vl_32b_clip",
+      "filename": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "target_subdir": "text_encoders",
+      "alt_subdirs": ["clip"],
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "size_bytes": 15687142551,
+      "tier": "core",
+      "note": "Qwen3-VL 32B text/vision encoder for MiniMax H3 (Node #2 CLIPLoader)"
+    },
+    {
+      "id": "video_vae_fp16",
+      "filename": "minimax_h3_video_vae_fp16.safetensors",
+      "target_subdir": "vae",
+      "alt_subdirs": [],
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
+      "size_bytes": 5207808496,
+      "tier": "core",
+      "note": "MiniMax H3 Video VAE FP16 (Node #3 VAELoader)"
+    },
+    {
+      "id": "audio_vae_fp32",
+      "filename": "minimax_h3_audio_vae_fp32.safetensors",
+      "target_subdir": "vae",
+      "alt_subdirs": [],
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+      "size_bytes": 605254808,
+      "tier": "core",
+      "note": "MiniMax H3 native Audio VAE FP32 (Node #4 VAELoader)"
+    },
+    {
+      "id": "pika_h3_flex_ref2va",
+      "filename": "pika_h3_flex_ref2va_comfy_bf16.safetensors",
+      "target_subdir": "loras",
+      "alt_subdirs": [],
+      "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex/resolve/main/comfy/loras/pika_h3_flex_ref2va_comfy_bf16.safetensors",
+      "size_bytes": 1956172176,
+      "tier": "core",
+      "note": "Pika H3 Flex 6-step LoRA for Path B Reference-to-Video (Node #10)"
+    },
+    {
+      "id": "pika_h3_flex_fl2va",
+      "filename": "pika_h3_flex_fl2va_comfy_bf16.safetensors",
+      "target_subdir": "loras",
+      "alt_subdirs": [],
+      "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex/resolve/main/comfy/loras/pika_h3_flex_fl2va_comfy_bf16.safetensors",
+      "size_bytes": 1956172176,
+      "tier": "core",
+      "note": "Pika H3 Flex 6-step LoRA for Path A Text/Image/First-Last Frame (Node #138)"
+    },
+    {
+      "id": "realism_people_lora",
+      "filename": "h3-realism-people-t2v-i2v-r2v.safetensors",
+      "target_subdir": "loras",
+      "alt_subdirs": [],
+      "url": "https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA/resolve/main/h3-realism-people-t2v-i2v-r2v.safetensors",
+      "size_bytes": 131229656,
+      "tier": "core",
+      "note": "Realism People LoRA (ON by default at strength 0.75 in Node #134 Power Lora Loader)"
+    },
+    {
+      "id": "latent_upscaler_3d",
+      "filename": "minimax_h3_latent_upscaler_3d_fp16.safetensors",
+      "target_subdir": "latent_upscale_models",
+      "alt_subdirs": ["upscale_models"],
+      "url": "https://huggingface.co/Konteni2/Minimax_h3_latent_Upscaler/resolve/main/minimax_h3_latent_upscaler_3d_fp16.safetensors",
+      "mirror_page": "https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler",
+      "size_bytes": 690592672,
+      "tier": "core",
+      "note": "MiniMax H3 3D Latent Upscaler FP16 (Node #110 MMH3LatentUpscaleWithModelParams)"
+    },
+    {
+      "id": "face_yolov8m",
+      "filename": "face_yolov8m.pt",
+      "target_subdir": "ultralytics/bbox",
+      "alt_subdirs": ["ultralytics"],
+      "url": "https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt",
+      "size_bytes": 52026019,
+      "tier": "face_refine",
+      "note": "YOLOv8m face detector for H3FaceTrackCrop (Nodes #145 & #164)"
+    },
+    {
+      "id": "insightface_buffalo_l",
+      "filename": "buffalo_l.zip",
+      "target_subdir": "insightface/models",
+      "alt_subdirs": [],
+      "extract_dir": "buffalo_l",
+      "url": "https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_l.zip",
+      "size_bytes": 288621354,
+      "tier": "face_refine",
+      "note": "InsightFace buffalo_l identity pack extracted into models/insightface/models/buffalo_l/"
+    },
+    {
+      "id": "recavsr_transformer",
+      "filename": "transformer_int8_convrot.safetensors",
+      "target_subdir": "recavsr",
+      "alt_subdirs": [],
+      "url": "https://huggingface.co/PedroMarinhoDev/ReCaVSR-ComfyUI/resolve/main/recavsr/transformer_int8_convrot.safetensors",
+      "size_bytes": 6266935048,
+      "tier": "upscale_4k",
+      "note": "ReCaVSR INT8 ConvRot streaming 4K super-resolution transformer (Node #198 ReCaVSRLoader)"
+    },
+    {
+      "id": "recavsr_flashdecoder",
+      "filename": "flashdecoder.safetensors",
+      "target_subdir": "recavsr",
+      "alt_subdirs": [],
+      "url": "https://huggingface.co/kopper/ReCaVSR/resolve/main/flashdecoder.safetensors",
+      "size_bytes": 228723776,
+      "tier": "upscale_4k",
+      "note": "ReCaVSR FlashDecoder weights (Node #196 ReCaVSRUpscale)"
+    },
+    {
+      "id": "recavsr_prompt",
+      "filename": "prompt.safetensors",
+      "target_subdir": "recavsr",
+      "alt_subdirs": [],
+      "url": "https://huggingface.co/kopper/ReCaVSR/resolve/main/prompt.safetensors",
+      "size_bytes": 4194392,
+      "tier": "upscale_4k",
+      "note": "ReCaVSR Prompt weights (Node #196 ReCaVSRUpscale)"
+    },
+    {
+      "id": "singularity_v2_lora",
+      "filename": "minimax_h3_singularity_v2_lora_avg_rank_351_bf16.safetensors",
+      "target_subdir": "loras",
+      "alt_subdirs": [],
+      "url": "https://huggingface.co/Kijai/MiniMax-H3-experimental/resolve/main/loras/minimax_h3_singularity_v2_lora_avg_rank_351_bf16.safetensors",
+      "size_bytes": 3300296560,
+      "tier": "optional_lora",
+      "note": "Optional Singularity V2 LoRA (OFF by default in Node #134 Power Lora Loader)"
+    }
+  ]
+}
