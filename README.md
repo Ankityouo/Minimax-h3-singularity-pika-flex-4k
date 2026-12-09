@@ -3,11 +3,21 @@
 Ready-to-run ComfyUI workflow package with:
 - **Workflow JSON** ([`workflows/MiniMax_H3_Realistic_Workflow.json`](./workflows/MiniMax_H3_Realistic_Workflow.json)) featuring a clickable **Model, LoRA & Small-Model Download Box** (`MarkdownNote`) on the far-left side of the canvas.
 - **All bundled & GitHub custom nodes** required to load the workflow with zero missing nodes.
-- **Beginner-friendly 1-click installer** (`install.bat` / `install.sh` / `install.py` — works even **without `git` or an AI agent**) + **`SKILL.md` guide** for AI agents.
+- **`SKILL.md` guide** for AI agents + **1-click installer** (`install.bat` / `install.sh` / `install.py` — works even **without `git` or an AI agent**).
 
 ---
 
-## Option 1: Easiest Method — No Coding, No Git, No AI Agent (Just Click!)
+## Option 1: Install with Any AI Agent (Hardware-Aware — Copy & Paste)
+
+Using **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, or any AI agent with terminal access? Paste this prompt:
+
+```text
+Follow the instructions in https://github.com/Ankityouo/Minimax-h3-singularity-pika-flex-4k/blob/main/SKILL.md to inspect my hardware, detect my ComfyUI folder, check which custom nodes and models I already have, and install this workflow cleanly without re-downloading existing files. Ask me to confirm the install mode (recommended, core, full, or nodes-only) before downloading large models.
+```
+
+---
+
+## Option 2: Easiest Manual Click Method — No Coding, No Git, No AI Agent
 
 If you don't use an AI agent and don't know how to use GitHub:
 
@@ -20,16 +30,6 @@ If you don't use an AI agent and don't know how to use GitHub:
 5. **Restart ComfyUI**, then open **Workflows → `MiniMax_H3_Realistic_Workflow.json`**.
 
 *(Already have some models or custom nodes? The installer checks your ComfyUI folders first and skips anything you already have.)*
-
----
-
-## Option 2: Install with Any AI Agent (Hardware-Aware — Copy & Paste)
-
-Using **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, or any AI agent with terminal access? Paste this prompt:
-
-```text
-Follow the instructions in https://github.com/Ankityouo/Minimax-h3-singularity-pika-flex-4k/blob/main/SKILL.md to inspect my hardware, detect my ComfyUI folder, check which custom nodes and models I already have, and install this workflow cleanly without re-downloading existing files. Ask me to confirm the install mode (recommended, core, full, or nodes-only) before downloading large models.
-```
 
 ---
 
