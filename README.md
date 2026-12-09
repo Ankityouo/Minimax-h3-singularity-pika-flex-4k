@@ -12,7 +12,7 @@ Ready-to-run ComfyUI workflow package with:
 Using **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, or any AI agent with terminal access? Paste this prompt:
 
 ```text
-Follow the instructions in https://github.com/Ankityouo/minimax-h3-realistic-workflow/blob/main/SKILL.md to inspect my hardware, detect my ComfyUI folder, check which custom nodes and models I already have, and install this workflow cleanly without re-downloading existing files. Ask me to confirm the install mode (recommended, core, full, or nodes-only) before downloading large models.
+Follow the instructions in https://github.com/Ankityouo/Minimax-h3-singularity-pika-flex-4k/blob/main/SKILL.md to inspect my hardware, detect my ComfyUI folder, check which custom nodes and models I already have, and install this workflow cleanly without re-downloading existing files. Ask me to confirm the install mode (recommended, core, full, or nodes-only) before downloading large models.
 ```
 
 ---
@@ -20,8 +20,8 @@ Follow the instructions in https://github.com/Ankityouo/minimax-h3-realistic-wor
 ## Option 2: One-Click Script (`install.bat` / `install.sh` / `install.py`)
 
 ```bash
-git clone https://github.com/Ankityouo/minimax-h3-realistic-workflow.git
-cd minimax-h3-realistic-workflow
+git clone https://github.com/Ankityouo/Minimax-h3-singularity-pika-flex-4k.git
+cd Minimax-h3-singularity-pika-flex-4k
 ```
 
 - **Windows:** Double-click `install.bat` (or run `py install.py`)

@@ -1,12 +1,12 @@
 ---
-name: install-minimax-h3-realistic-workflow
+name: install-Minimax-h3-singularity-pika-flex-4k
 description: >-
   Install the MiniMax H3 Singularity v1.3 Realistic ComfyUI workflow (with Pika H3 Flex, 3D Latent Upscaler, Face Refine, and ReCaVSR 4K), all required Git + bundled custom nodes, and models onto a local machine after checking hardware and existing files.
 ---
 
 # AI Agent Hardware Installation Guide — MiniMax H3 Realistic Workflow
 
-Use this skill when a user asks you (any coding or system agent with shell/filesystem access) to install `https://github.com/Ankityouo/minimax-h3-realistic-workflow` on their PC or server.
+Use this skill when a user asks you (any coding or system agent with shell/filesystem access) to install `https://github.com/Ankityouo/Minimax-h3-singularity-pika-flex-4k` on their PC or server.
 
 ## Rules for the Agent
 
@@ -27,8 +27,8 @@ Use this skill when a user asks you (any coding or system agent with shell/files
 Do **not** clone this repo inside `ComfyUI/custom_nodes/`. Clone it to a temporary or projects folder:
 
 ```bash
-git clone https://github.com/Ankityouo/minimax-h3-realistic-workflow.git
-cd minimax-h3-realistic-workflow
+git clone https://github.com/Ankityouo/Minimax-h3-singularity-pika-flex-4k.git
+cd Minimax-h3-singularity-pika-flex-4k
 ```
 
 ### Step 2: Check hardware, locate ComfyUI, and run `--dry-run`

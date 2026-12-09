@@ -1,6 +1,6 @@
 {
   "name": "MiniMax H3 Singularity v1.3 Realistic Workflow + 3D Latent Upscaler + Face Refine + ReCaVSR 4K",
-  "repository": "https://github.com/Ankityouo/minimax-h3-realistic-workflow",
+  "repository": "https://github.com/Ankityouo/Minimax-h3-singularity-pika-flex-4k",
   "workflow_file": "workflows/MiniMax_H3_Realistic_Workflow.json",
   "requirements": {
     "min_vram_gb": 12,
