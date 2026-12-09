@@ -3,11 +3,27 @@
 Ready-to-run ComfyUI workflow package with:
 - **Workflow JSON** ([`workflows/MiniMax_H3_Realistic_Workflow.json`](./workflows/MiniMax_H3_Realistic_Workflow.json)) featuring a clickable **Model, LoRA & Small-Model Download Box** (`MarkdownNote`) on the far-left side of the canvas.
 - **All bundled & GitHub custom nodes** required to load the workflow with zero missing nodes.
-- **Hardware-aware installer** (`install.py`, `install.bat`, `install.sh`) + **`SKILL.md` guide** so any AI coding/hardware agent can inspect your GPU/RAM/disk and install everything automatically.
+- **Beginner-friendly 1-click installer** (`install.bat` / `install.sh` / `install.py` — works even **without `git` or an AI agent**) + **`SKILL.md` guide** for AI agents.
 
 ---
 
-## Option 1: Install with Any AI Agent (Hardware-Aware — Copy & Paste)
+## Option 1: Easiest Method — No Coding, No Git, No AI Agent (Just Click!)
+
+If you don't use an AI agent and don't know how to use GitHub:
+
+1. **Download this package:** Click **[Download ZIP](https://github.com/Ankityouo/Minimax-h3-singularity-pika-flex-4k/archive/HEAD.zip)** (or click the green **Code** button above → **Download ZIP**).
+2. **Extract the ZIP:** Right-click the downloaded `.zip` file → **Extract All...** (Windows) or double-click it (macOS).
+3. **Run the installer:**
+   - **Windows:** Open the extracted folder and double-click **`install.bat`** (automatically finds ComfyUI Desktop / Portable, even if `git` or global Python isn't installed).
+   - **macOS / Linux:** Open Terminal in the extracted folder and run `./install.sh` (or `python3 install.py`).
+4. **Pick a number** when asked (press **`1`** + Enter for **Recommended**, or **`4`** if you only want custom nodes + workflow and want to download models yourself).
+5. **Restart ComfyUI**, then open **Workflows → `MiniMax_H3_Realistic_Workflow.json`**.
+
+*(Already have some models or custom nodes? The installer checks your ComfyUI folders first and skips anything you already have.)*
+
+---
+
+## Option 2: Install with Any AI Agent (Hardware-Aware — Copy & Paste)
 
 Using **Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Codex**, or any AI agent with terminal access? Paste this prompt:
 
@@ -17,43 +33,38 @@ Follow the instructions in https://github.com/Ankityouo/Minimax-h3-singularity-p
 
 ---
 
-## Option 2: One-Click Script (`install.bat` / `install.sh` / `install.py`)
+## Option 3: Developer CLI (`git clone` + `install.py`)
 
 ```bash
 git clone https://github.com/Ankityouo/Minimax-h3-singularity-pika-flex-4k.git
 cd Minimax-h3-singularity-pika-flex-4k
-```
 
-- **Windows:** Double-click `install.bat` (or run `py install.py`)
-- **macOS / Linux:** Run `./install.sh` (or `python3 install.py`)
-
-### Useful CLI Commands
-```bash
-# 1. Check hardware, ComfyUI path, and what is already installed (no changes made)
+# Preview hardware, ComfyUI path, and what is already installed (no changes made)
 python3 install.py --mode recommended --dry-run
 
-# 2. Install ONLY custom nodes + bundled nodes + workflow JSON
+# Install ONLY custom nodes + bundled nodes + workflow JSON
 python3 install.py --mode nodes-only --comfyui-path "D:\ComfyUI" --yes
 
-# 3. Full unattended recommended install (nodes + models + workflow)
+# Full unattended recommended install (nodes + models + workflow)
 python3 install.py --mode recommended --comfyui-path "D:\ComfyUI" --yes
 ```
 
 ---
 
-## Option 3: Manual Setup
+## Option 4: 100% Manual Setup (Step-by-Step, No Scripts)
 
 ### 1. Custom Nodes
 
-#### A. GitHub Custom Node Packs (clone into `ComfyUI/custom_nodes/` and install each `requirements.txt`)
+#### A. GitHub Custom Node Packs
+Either `git clone` each link into `ComfyUI/custom_nodes/` (and run `pip install -r requirements.txt`), **or** click **Download ZIP**, extract into `ComfyUI/custom_nodes/`, and rename the folder to remove `-main`:
 
-| Pack | Repository | Workflow Nodes |
-|---|---|---|
-| **ComfyUI-PlagueKind-Nodes** | https://github.com/PlagueKind/ComfyUI-PlagueKind-Nodes | `H3AdaLNLoRAFix`, `H3UpscaleSizeLD`, `MMH3LatentUpscaleParams`, `MMH3LatentUpscaleWithModelParams`, `MMH3SpatialSplitParams`, `MMH3TemporalSplitParams`, `MMH3UltimateUpscale` |
-| **ComfyUI-H3-FaceRefine** | https://github.com/Carasibana/ComfyUI-H3-FaceRefine | `H3FaceTrackCrop`, `H3FaceStitch`, `H3InjectVideoLatent`, `H3PerFrameDenoise` |
-| **ComfyUI-ReCaVSR** | https://github.com/PedroMarinhoDev/ComfyUI-ReCaVSR | `ReCaVSRLoader`, `ReCaVSRUpscale` |
-| **rgthree-comfy** | https://github.com/rgthree/rgthree-comfy | `Power Lora Loader (rgthree)` |
-| **ComfyUI-Pixaroma** | https://github.com/pixaroma/ComfyUI-Pixaroma | `PixaromaMonitor`, `PixaromaRunTimer` |
+| Pack | Repository | Direct ZIP | Workflow Nodes |
+|---|---|---|---|
+| **ComfyUI-PlagueKind-Nodes** | https://github.com/PlagueKind/ComfyUI-PlagueKind-Nodes | [ZIP](https://github.com/PlagueKind/ComfyUI-PlagueKind-Nodes/archive/HEAD.zip) | `H3AdaLNLoRAFix`, `H3UpscaleSizeLD`, `MMH3LatentUpscaleParams`, `MMH3LatentUpscaleWithModelParams`, `MMH3SpatialSplitParams`, `MMH3TemporalSplitParams`, `MMH3UltimateUpscale` |
+| **ComfyUI-H3-FaceRefine** | https://github.com/Carasibana/ComfyUI-H3-FaceRefine | [ZIP](https://github.com/Carasibana/ComfyUI-H3-FaceRefine/archive/HEAD.zip) | `H3FaceTrackCrop`, `H3FaceStitch`, `H3InjectVideoLatent`, `H3PerFrameDenoise` |
+| **ComfyUI-ReCaVSR** | https://github.com/PedroMarinhoDev/ComfyUI-ReCaVSR | [ZIP](https://github.com/PedroMarinhoDev/ComfyUI-ReCaVSR/archive/HEAD.zip) | `ReCaVSRLoader`, `ReCaVSRUpscale` |
+| **rgthree-comfy** | https://github.com/rgthree/rgthree-comfy | [ZIP](https://github.com/rgthree/rgthree-comfy/archive/HEAD.zip) | `Power Lora Loader (rgthree)` |
+| **ComfyUI-Pixaroma** | https://github.com/pixaroma/ComfyUI-Pixaroma | [ZIP](https://github.com/pixaroma/ComfyUI-Pixaroma/archive/HEAD.zip) | `PixaromaMonitor`, `PixaromaRunTimer` |
 
 #### B. Bundled Custom Nodes (included in [`custom_nodes/`](./custom_nodes))
 Copy both folders from `custom_nodes/` in this repository into your `ComfyUI/custom_nodes/` folder:

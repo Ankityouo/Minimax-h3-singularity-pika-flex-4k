@@ -202,8 +202,41 @@ def find_existing_node_dir(node: dict, custom_nodes_dir: Path) -> Path | None:
 
 def run_cmd(cmd: list[str], cwd: Path | None = None) -> int:
     print(f"  > {' '.join(cmd)}")
-    proc = subprocess.run(cmd, cwd=str(cwd) if cwd else None)
-    return proc.returncode
+    try:
+        proc = subprocess.run(cmd, cwd=str(cwd) if cwd else None)
+        return proc.returncode
+    except FileNotFoundError:
+        return 127
+
+
+def install_repo_via_zip(git_url: str, target_dir: Path) -> bool:
+    """Fallback when git is unavailable: download GitHub HEAD.zip and extract into target_dir."""
+    base_url = git_url[:-4] if git_url.endswith(".git") else git_url
+    zip_url = f"{base_url.rstrip('/')}/archive/HEAD.zip"
+    tmp_zip = target_dir.parent / f".{target_dir.name}.tmp.zip"
+    print(f"  [ZIP FALLBACK] Downloading {zip_url}...")
+    if not download_file(zip_url, tmp_zip):
+        return False
+    try:
+        tmp_extract = target_dir.parent / f".{target_dir.name}.tmp_extract"
+        if tmp_extract.exists():
+            shutil.rmtree(tmp_extract)
+        with zipfile.ZipFile(tmp_zip, "r") as zf:
+            zf.extractall(tmp_extract)
+        entries = [p for p in tmp_extract.iterdir() if p.is_dir()]
+        src_root = entries[0] if len(entries) == 1 else tmp_extract
+        if target_dir.exists():
+            shutil.rmtree(target_dir)
+        shutil.move(str(src_root), str(target_dir))
+        if tmp_extract.exists():
+            shutil.rmtree(tmp_extract, ignore_errors=True)
+        return True
+    except Exception as e:
+        print(f"  [ERROR] Failed extracting {tmp_zip.name}: {e}")
+        return False
+    finally:
+        if tmp_zip.exists():
+            tmp_zip.unlink(missing_ok=True)
 
 
 def install_requirements(node_dir: Path, py_exe: str, extra_pkgs: list[str] | None = None) -> None:
@@ -427,11 +460,19 @@ def main() -> int:
             return 0
 
     custom_nodes_dir.mkdir(parents=True, exist_ok=True)
+    has_git = shutil.which("git") is not None
     for n in nodes_to_clone:
         target = custom_nodes_dir / n["folder"]
-        rc = run_cmd(["git", "clone", "--depth", "1", n["url"], str(target)])
-        if rc == 0 and not args.skip_pip:
+        ok = False
+        if has_git:
+            rc = run_cmd(["git", "clone", "--depth", "1", n["url"], str(target)])
+            ok = rc == 0
+        if not ok:
+            ok = install_repo_via_zip(n["url"], target)
+        if ok and not args.skip_pip:
             install_requirements(target, py_exe)
+        elif not ok:
+            print(f"  [WARN] Could not install {n['name']} automatically; install it manually from {n['url']}")
 
     for b in bundled_nodes:
         src = REPO_ROOT / b["source_dir"]
